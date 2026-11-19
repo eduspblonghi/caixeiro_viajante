@@ -1,0 +1,19 @@
+Christofides/Árvore Geradora Mínima
+
+# Árvore Geradora Mínima (MST)
+
+Sub grafo com nós de grau ímpar
+MWPM do sub grafo
+
+Duplicar Arestas do MST -> AD
+
+# Combina MST com MWPM/AD
+
+# Cria o Circuito Euleriano
+
+# Converte o CE num ciclo Hamiltoniano
+
+
+
+https://sites2.icmc.usp.br/andretta/ensino/aulas/sme0216-5826-2-15/aula6-caixeiro.pdf
+
