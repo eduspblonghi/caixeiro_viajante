@@ -1,0 +1,24 @@
+INDEPENDENTE DA IMPLEMENTAÇÃO, O GRAFO DEVE:
+- SER CONEXO
+- RESPEITAR A DESIGUALDADE DO TRIÂNGULO* (seja ABC um triângulo, se AB>BC e AB>AC, então AB<BC+AC)
+https://mathoverflow.net/questions/253349/generate-random-graphs-that-satisfy-the-triangle-inequality
+
+Algoritmo aproximativo:
+
+1. Árvore Geradora Mínima (MST)
+
+2.1. Christofides: (3/2x do melhor caminho garantido)
+    2.1.1. Sub grafo com nós de grau ímpar
+    2.1.2. MWPM do sub grafo
+
+2.2. ÁrvoreDupla: (2x do melhor caminho garantido)
+    2.2.1. Duplicar Arestas do MST
+
+3. Combina MST com MWPM/AD
+
+4. Cria o Circuito Euleriano
+
+5. Converte o CE num ciclo Hamiltoniano (atalho)
+
+
+https://sites2.icmc.usp.br/andretta/ensino/aulas/sme0216-5826-2-15/aula6-caixeiro.pdf

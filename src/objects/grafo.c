@@ -1,4 +1,4 @@
-#include "grafo.h"
+#include "src/headers/objects/grafo.h"
 
 Grafo* criaGrafo(int qtdNos) {
     Grafo* grafo = (Grafo*)malloc(sizeof(Grafo));
