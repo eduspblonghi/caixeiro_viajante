@@ -15,7 +15,7 @@ int insertSequence(int* sequence, int position, int element) {
     sequence[i+1] = -1;
 }
 
-int* criaCicloEulerianoHierholzer(Grafo* grafo) {
+int* criaCicloEuleriano(Grafo* grafo) {
     int qtdArestas = 0;
     for (int i=0; i<grafo->qtdNos; i++)
         for (int j=0; j<grafo->qtdNos; j++) // O(qtdNós²)
