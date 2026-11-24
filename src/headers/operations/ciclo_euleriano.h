@@ -3,7 +3,6 @@
 
 #include "src/headers/objects/grafo.h"
 
-Grafo* ajustaProCicloEuleriano(Grafo* grafo);
-Grafo* criaCicloEulerianoHierholzer(Grafo* grafo);
+int* criaCicloEuleriano(Grafo* grafo);
 
 #endif

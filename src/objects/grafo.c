@@ -1,5 +1,7 @@
 #include "src/headers/objects/grafo.h"
 
+#include <stdlib.h>
+
 Grafo* criaGrafo(int qtdNos) {
     Grafo* grafo = (Grafo*)malloc(sizeof(Grafo));
     grafo->qtdNos = qtdNos;
