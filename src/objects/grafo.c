@@ -9,7 +9,7 @@ Grafo* criaGrafo(int qtdNos) {
     grafo->matrizQtdArestaIndividual = (int**)malloc(sizeof(int*)*qtdNos);
     for (int i=0; i<qtdNos; i++) {
         grafo->arestas[i] = (int*)malloc(sizeof(int)*qtdNos);
-        grafo->matrizQtdArestaIndividual = (int*)malloc(sizeof(int)*qtdNos);
+        grafo->matrizQtdArestaIndividual[i] = (int*)malloc(sizeof(int)*qtdNos);
         for (int j=0; j<qtdNos; j++) {
             grafo->arestas[i][j] = -1;
             grafo->matrizQtdArestaIndividual[i][j] = 0;
