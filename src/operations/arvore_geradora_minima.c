@@ -22,7 +22,12 @@ Grafo* encontraArvoreGeradoraMinima(Grafo* grafo) {
     if (grafo == NULL) return NULL;
 
     int qtdNos = grafo->qtdNos;
-    Grafo* mst = criaGrafo(qtdNos);
+    Grafo* mst = criaCopia(grafo);
+
+    for (int i=0; i<mst->qtdNos; i++)
+        for (int j=0; j<mst->qtdNos; j++)
+            mst->qtdCadaAresta[i][j] = 0;
+
     if (qtdNos <= 1) return mst;
 
     int* parent = (int*)malloc(sizeof(int) * qtdNos);
@@ -55,11 +60,8 @@ Grafo* encontraArvoreGeradoraMinima(Grafo* grafo) {
     for (int v = 1; v < qtdNos; v++) {
         int u = parent[v];
         if (u != -1) {
-            int peso = grafo->arestas[u][v];
-            mst->arestas[u][v] = peso;
-            mst->arestas[v][u] = peso;
-            mst->matrizQtdArestaIndividual[u][v] = 1;
-            mst->matrizQtdArestaIndividual[v][u] = 1;
+            mst->qtdCadaAresta[u][v]++;
+            mst->qtdCadaAresta[v][u]++;
         }
     }
 

@@ -3,12 +3,16 @@
 
 typedef struct {
     int** arestas;
-    int** matrizQtdArestaIndividual;
+    int** qtdCadaAresta;
     int qtdNos;
 } Grafo;
 
 Grafo* criaGrafo(int qtdNos);
-void destroiGrafo(Grafo* grafo);
+Grafo* criaCopia(Grafo* grafo);
 Grafo* criaGrafoDeCiclo(Grafo* grafoBase, int* ciclo, int tamanhoCiclo);
+Grafo* juntaArestasGrafos(Grafo* grafo1, Grafo* grafo2); // deve ser usado na mesma "base", mas com quantidades de arestas diferentes
+int contaTotalArestas(Grafo* grafo);
+void printGrafoMermaid(Grafo* grafo);
+void destroiGrafo(Grafo* grafo);
 
 #endif

@@ -2,13 +2,14 @@
 
 #include <stdlib.h>
 
+
 int encontraQtdNosGrafoOriginal(int* cicloEuleriano, int qtdElementos) {
-    int qtdElementosCE = 0;
+    int qtdNos = 0;
     for (int i=0; i<qtdElementos; i++)
-        if (qtdElementosCE < cicloEuleriano[i])
-            qtdElementosCE = cicloEuleriano[i];
-    qtdElementosCE += 1;
-    return qtdElementosCE;
+        if (qtdNos < cicloEuleriano[i])
+            qtdNos = cicloEuleriano[i];
+    qtdNos += 1;
+    return qtdNos;
 }
 
 int* criaCicloHamiltoniano(int* cicloEuleriano, int qtdElementos) {
@@ -25,6 +26,6 @@ int* criaCicloHamiltoniano(int* cicloEuleriano, int qtdElementos) {
         cicloHamiltoniano[j] = cicloEuleriano[i];
         j++;
     }
-    cicloHamiltoniano[j] = cicloEuleriano[0];
+    cicloHamiltoniano[qtdNos] = cicloEuleriano[0];
     return cicloHamiltoniano;
 }
