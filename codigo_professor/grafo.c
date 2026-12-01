@@ -65,9 +65,9 @@ void imprimeGrafoMermaid (const struct grafo *g, const int *destacarAresta) {
 void preencheAleatorio (struct grafo *g) {
     int o, d, p;
     for (int i=0;i<g->M;i++) {
-        o=random()%g->N;
-        d=random()%g->N;
-        p=random()%1000;
+        o=rand()%g->N;
+        d=rand()%g->N;
+        p=rand()%1000;
         g->A[0+3*i]=o;
         g->A[1+3*i]=d;
         g->A[2+3*i]=p;
@@ -90,16 +90,16 @@ void preencheHamiltonianoAleatorio (struct grafo *g, int mudaOrdem, int mudaRotu
     for (int i=0;i<g->N;i++) {
         o=i;
         d=(i+1)%g->N;
-        p=random()%1000;
+        p=rand()%1000;
         g->A[0+3*i]=o; // Origem
         g->A[1+3*i]=d; // Destino
         g->A[2+3*i]=p; // Peso
     }
     for (int i=g->N;i<g->M;i++) {
         // insere na ordem
-        o=random()%g->N;
-        d=random()%g->N;
-        p=random()%1000;
+        o=rand()%g->N;
+        d=rand()%g->N;
+        p=rand()%1000;
         g->A[0+3*i]=o;
         g->A[1+3*i]=d;
         g->A[2+3*i]=p;
@@ -112,7 +112,7 @@ void preencheHamiltonianoAleatorio (struct grafo *g, int mudaOrdem, int mudaRotu
         int ante=0;
         int j;
         for (int i=0;i<g->M*10;i++) {
-            j=random()%g->M;
+            j=rand()%g->M;
             g->A[0+3*ante]=g->A[0+3*j];
             g->A[1+3*ante]=g->A[1+3*j];
             g->A[2+3*ante]=g->A[2+3*j];
@@ -129,7 +129,7 @@ void preencheHamiltonianoAleatorio (struct grafo *g, int mudaOrdem, int mudaRotu
         int antigoRotulo=0;
         int i=0;
         while (i<g->N) {
-            antigoRotulo=random()%g->N;
+            antigoRotulo=rand()%g->N;
             trocaRotulo (g, antigoRotulo, novoRotulo);
             novoRotulo=antigoRotulo;
             i++;

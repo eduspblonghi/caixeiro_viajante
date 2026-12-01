@@ -116,6 +116,17 @@ Grafo* juntaArestasGrafos(Grafo* grafo1, Grafo* grafo2) {
 }
 
 
+int calculaPesoTotal(Grafo* grafo) {
+    int soma=0;
+    for (int i=0; i<grafo->qtdNos; i++)
+        for (int j=0; j<grafo->qtdNos; j++)
+            for (int k=0; k<grafo->qtdCadaAresta[i][j]; k++)
+                soma += grafo->arestas[i][j];
+    soma /= 2;
+    return soma;
+}
+
+
 int contaTotalArestas(Grafo* grafo) {
     int soma = 0;
     for (int i=0; i<grafo->qtdNos; i++)
