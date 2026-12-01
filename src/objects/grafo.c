@@ -33,6 +33,58 @@ Grafo* criaCopia(Grafo* grafo) {
 }
 
 
+// dijikstra
+void colocaMenorPesoNoInicio(int* filaNos, int* filaPesos, int inicio, int fim) {
+    int menorI = inicio;
+    int menorVal = filaPesos[menorI];
+    for (int i=menorI+1; i<fim; i++) {
+        if (menorVal > filaPesos[i]) {
+            menorI = i;
+            menorVal = filaPesos[i];
+        }
+    }
+
+    int tempNo = filaNos[inicio];
+    int tempPeso = filaPesos[inicio];
+    filaNos[inicio] = filaNos[menorI];
+    filaPesos[inicio] = filaPesos[menorI];
+    filaNos[menorI] = tempNo;
+    filaPesos[menorI] = tempPeso;
+}
+
+int distanciaMinimaEntreVertices(Grafo* grafo, int a, int b) {
+    if (grafo->qtdCadaAresta[a][b] > 0) return grafo->arestas[a][b];
+    int inicio=0, fim=1;
+    int nosVisitados[grafo->qtdNos];
+    int filaNos[grafo->qtdNos*(grafo->qtdNos-1)];
+    int filaPesos[grafo->qtdNos*(grafo->qtdNos-1)];
+
+    for (int i=0; i<grafo->qtdNos; i++) nosVisitados[i] = 0;
+
+    filaNos[0] = a;
+    filaPesos[0] = 0;
+
+    while (inicio != fim) {
+        colocaMenorPesoNoInicio(filaNos, filaPesos, inicio, fim);
+        int proximoNo = filaNos[inicio];
+        int proximoPeso = filaPesos[inicio];
+        inicio++;
+        if (nosVisitados[proximoNo]) continue;
+        nosVisitados[proximoNo] = 1;
+        if (proximoNo == b) return proximoPeso;
+
+        for (int i=0; i<grafo->qtdNos; i++) {
+            if (!nosVisitados[i] && grafo->qtdCadaAresta[proximoNo][i] > 0) {
+                filaNos[fim] = i;
+                filaPesos[fim] = proximoPeso + grafo->arestas[proximoNo][i];
+                fim++;
+            }
+        }
+    }
+
+    return -1;
+}
+
 Grafo* criaGrafoDeCiclo(Grafo* grafoBase, int* ciclo, int tamanhoCiclo) {
     Grafo* copia = criaCopia(grafoBase);
 
@@ -41,12 +93,17 @@ Grafo* criaGrafoDeCiclo(Grafo* grafoBase, int* ciclo, int tamanhoCiclo) {
             copia->qtdCadaAresta[i][j] = 0;
 
     for (int i=1; i<tamanhoCiclo; i++) {
+        int pesoAresta = distanciaMinimaEntreVertices(grafoBase, ciclo[i-1], ciclo[i]);
+        if (copia->arestas[ciclo[i-1]][ciclo[i]] != pesoAresta)
+            printf("ARESTA NOVA! (%d -> %d) |%d|\n", ciclo[i-1], ciclo[i], pesoAresta);
+        copia->arestas[ciclo[i-1]][ciclo[i]] = pesoAresta;
+        copia->arestas[ciclo[i]][ciclo[i-1]] = pesoAresta;
         copia->qtdCadaAresta[ciclo[i-1]][ciclo[i]]++;
         copia->qtdCadaAresta[ciclo[i]][ciclo[i-1]]++;
     }
 
     return copia;
-};
+}
 
 
 Grafo* juntaArestasGrafos(Grafo* grafo1, Grafo* grafo2) {
@@ -74,8 +131,9 @@ void printGrafoMermaid(Grafo* grafo) {
     printf("Numero de Arestas=%d\n", contaTotalArestas(grafo));
     puts("graph TD");
     for (int i=0; i<grafo->qtdNos; i++) {
-        for (int j=i+1; j<grafo->qtdNos; j++) {
-            if (grafo->qtdCadaAresta[i][j] == 0 && grafo->arestas[i][j] != -1)
+        for (int j=i; j<grafo->qtdNos; j++) {
+            if (grafo->arestas[i][j] == -1) continue;
+            else if (grafo->qtdCadaAresta[i][j] == 0)
                 printf("%d %s|%d| %d\n", i, arestaNormal, grafo->arestas[i][j], j);
             else {
                 for (int k=0; k<grafo->qtdCadaAresta[i][j]; k++) {
